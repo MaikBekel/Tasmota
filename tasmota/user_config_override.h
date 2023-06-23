@@ -89,13 +89,15 @@ Examples :
 
 
 #define USE_MCP230xx                           // [I2cDriver22] Enable MCP23008/MCP23017 - Must define I2C Address in #define USE_MCP230xx_ADDR below - range 0x20 - 0x27 (+5k1 code)
-      #define USE_MCP230xx_ADDR 0x27               // Enable MCP23008/MCP23017 I2C Address to use (Must be within range 0x20 through 0x26 - set according to your wired setup)
-      #define USE_MCP230xx_OUTPUT                  // Enable MCP23008/MCP23017 OUTPUT support through sensor29 commands (+2k2 code)
-      #define USE_MCP230xx_DISPLAYOUTPUT           // Enable MCP23008/MCP23017 to display state of OUTPUT pins on Web UI (+0k2 code)
+      #define USE_MCP230xx_ADDR 0x27           // Enable MCP23008/MCP23017 I2C Address to use (Must be within range 0x20 through 0x26 - set according to your wired setup)
+      #define USE_MCP230xx_OUTPUT              // Enable MCP23008/MCP23017 OUTPUT support through sensor29 commands (+2k2 code)
+      #define USE_MCP230xx_DISPLAYOUTPUT       // Enable MCP23008/MCP23017 to display state of OUTPUT pins on Web UI (+0k2 code)
 
-#define USE_TCP_BRIDGE                           // Add support for Serial to TCP bridge (+1.3k code)
+#define USE_TCP_BRIDGE                         // Add support for Serial to TCP bridge (+1.3k code)
 
-#define USE_RULES                                // Add support for rules (+8k code)
+#define USE_RULES                              // Add support for rules (+8k code)
+#define USE_EXPRESSION                         // Add support for expression evaluation in rules (+3k2 code, +64 bytes mem)  
+#define SUPPORT_IF_STATEMENT                   // Add support for IF statement in rules (+4k2 code, -332 bytes mem)  
 /*
 #define USER_RULE1 "rule1 ON Power1#state=1 DO RuleTimer1 5 ENDON ON rules#timer=1 DO Backlog Power2 1;Power1 0 ENDON \
                           ON Power2#state=1 DO RuleTimer1 5 ENDON ON rules#timer=1 DO Backlog Power3 1;Power2 0 ENDON"
