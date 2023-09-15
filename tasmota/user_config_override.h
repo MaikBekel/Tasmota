@@ -93,7 +93,9 @@ Examples :
       #define USE_MCP230xx_OUTPUT              // Enable MCP23008/MCP23017 OUTPUT support through sensor29 commands (+2k2 code)
       #define USE_MCP230xx_DISPLAYOUTPUT       // Enable MCP23008/MCP23017 to display state of OUTPUT pins on Web UI (+0k2 code)
 
-#define USE_TCP_BRIDGE                         // Add support for Serial to TCP bridge (+1.3k code)
+#define USE_SHT3X                              // [I2cDriver15] Enable SHT3x (I2C address 0x44 or 0x45) or SHTC3 (I2C address 0x70) sensor (+0k7 code)
+
+//#define USE_TCP_BRIDGE                         // Add support for Serial to TCP bridge (+1.3k code)
 
 #define USE_RULES                              // Add support for rules (+8k code)
 #define USE_EXPRESSION                         // Add support for expression evaluation in rules (+3k2 code, +64 bytes mem)  
@@ -122,7 +124,7 @@ Serial bridge: TCP Serial Bridge:  GPIO1: TCP TX (5088), GPIO3: TCP RX (5120), s
 ssid1 BB@Home; \
 mqtthost 192.168.178.38; mqttclient irrigation; mqttuser mqtt; topic Valve; \
 SetOption0 0; \
-gpio4 640; gpio5 608; \
-gpio1 5088; gpio3 5120; tcpbaudrate 115200; tcpstart 8888;"
+gpio4 640; gpio5 608; "
+//gpio1 5088; gpio3 5120; tcpbaudrate 115200; tcpstart 8888;"
 
 #endif  // _USER_CONFIG_OVERRIDE_H_
