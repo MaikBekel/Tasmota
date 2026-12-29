@@ -95,7 +95,7 @@ Examples :
 
 #define USE_SHT3X                              // [I2cDriver15] Enable SHT3x (I2C address 0x44 or 0x45) or SHTC3 (I2C address 0x70) sensor (+0k7 code)
 
-//#define USE_TCP_BRIDGE                         // Add support for Serial to TCP bridge (+1.3k code)
+#define USE_TCP_BRIDGE                         // Add support for Serial to TCP bridge (+1.3k code)
 
 #define USE_RULES                              // Add support for rules (+8k code)
 #define USE_EXPRESSION                         // Add support for expression evaluation in rules (+3k2 code, +64 bytes mem)  
@@ -114,6 +114,7 @@ Examples :
                 ... alternatively you can use templates: https://tasmota.github.io/docs/Templates/#template-configuration-with-commands
 Serial bridge: TCP Serial Bridge:  GPIO1: TCP TX (5088), GPIO3: TCP RX (5120), see https://tasmota.github.io/docs/Serial-to-TCP-Bridge/
 */
+/*
 #ifdef USER_BACKLOG
 #undef  USER_BACKLOG
 #endif
@@ -122,9 +123,9 @@ Serial bridge: TCP Serial Bridge:  GPIO1: TCP TX (5088), GPIO3: TCP RX (5120), s
 
 #define USER_BACKLOG "\
 ssid1 BB@Home; \
-mqtthost 192.168.178.38; mqttclient irrigation; mqttuser mqtt; topic Valve; \
-SetOption0 0; \
-gpio4 640; gpio5 608; "
-//gpio1 5088; gpio3 5120; tcpbaudrate 115200; tcpstart 8888;"
-
+gpio1 5088; gpio3 5120; tcpbaudrate 115200; tcpstart 8888;"
+//mqtthost 192.168.178.38; mqttclient irrigation; mqttuser mqtt; topic Valve; \//
+//SetOption0 0; \//
+//gpio4 640; gpio5 608; \//
+*/
 #endif  // _USER_CONFIG_OVERRIDE_H_
