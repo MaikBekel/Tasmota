@@ -91,12 +91,18 @@ bool Sht3xRead(uint32_t type, float &t, float &h, uint8_t i2c_address) {
       break;
     case SHT3X_TYPE_SHT4X:
       Wire.write(0xFD);                     // High repeatability measurement
+      //Wire.write(0x24);                     // activate heater with 110 mW for 0.1 s, high prec. meas. before deact.
+      //Wire.write(0x2F);                     // activate heater with 110 mW for decontamination, high prec. meas. before deact.
+      //Wire.write(0x39);                     // activate heater with 200 mW for decontamination, high prec. meas. before deact.
+      //delay(1200);
       break;
   }
   if (Wire.endTransmission() != 0) {        // Stop I2C transmission
     return false;
   }
   delay(30);                                // Timing verified with logic analyzer (10 is to short)
+  delay(120);                                // 
+  //delay(1200);                                // 
   Wire.requestFrom(i2c_address, (uint8_t)6); // Request 6 bytes of data
   for (uint32_t i = 0; i < 6; i++) {
     data[i] = Wire.read();                  // temperature (MSB, LSB, CRC), humidity (MSB, LSB, CRC)
